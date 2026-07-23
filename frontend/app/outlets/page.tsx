@@ -27,7 +27,7 @@ export default function Outlets() {
           </tr>
         </thead>
         <tbody>
-          {outlets.map((o: any) => (
+          {outlets.map((o: { id: number, code: string, name: string, is_active: boolean }) => (
             <tr key={o.id} className="border-b">
               <td className="p-4">{o.code}</td>
               <td className="p-4">{o.name}</td>

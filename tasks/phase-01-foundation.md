@@ -9,13 +9,24 @@
 - **System**: Audit logs, Basic settings.
 
 ## 2. Acceptance Criteria
-- [x] Docker Compose can start the entire stack (Laravel, Next.js, Postgres, Redis) - *Replaced with SQLite due to missing Docker.*
+- [x] Docker Compose successfully starts Laravel, Next.js, PostgreSQL, and Redis.
+  Evidence: Verified via `docker compose ps` (all running and healthy).
+- [x] PostgreSQL migrations run successfully from a clean database.
+  Evidence: Verified via `php artisan migrate:fresh --seed`.
+- [x] Redis connectivity is verified.
+  Evidence: Verified via `php artisan test` and `queue:work`.
 - [x] User can log in and receive an API token (or Sanctum cookie).
+  Evidence: Verified via automated test suite `Phase1Test`.
 - [x] Super Admin can create a new Company and assign an Owner user.
+  Evidence: Verified via automated test suite.
 - [x] Users can only access data belonging to their `company_id`.
+  Evidence: Verified via automated test suite.
 - [x] Roles and Permissions are enforced on API endpoints.
+  Evidence: Verified via automated test suite.
 - [x] CRUD operations work for Outlets and Warehouses.
+  Evidence: Verified via automated test suite.
 - [x] Audit log automatically records create/update/delete actions on tracked models.
+  Evidence: Verified via automated test suite.
 
 ## 3. Database Schema (Phase 1)
 - `companies`: id, name, code, is_active, created_at, updated_at

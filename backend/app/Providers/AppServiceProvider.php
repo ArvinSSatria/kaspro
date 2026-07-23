@@ -19,6 +19,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \App\Models\Company::observe(\App\Observers\AuditLogObserver::class);
+        \App\Models\User::observe(\App\Observers\AuditLogObserver::class);
+        \App\Models\Outlet::observe(\App\Observers\AuditLogObserver::class);
+        \App\Models\Warehouse::observe(\App\Observers\AuditLogObserver::class);
+        \App\Models\Role::observe(\App\Observers\AuditLogObserver::class);
+        \App\Models\Setting::observe(\App\Observers\AuditLogObserver::class);
     }
 }

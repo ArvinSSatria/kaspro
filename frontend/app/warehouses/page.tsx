@@ -27,7 +27,7 @@ export default function Warehouses() {
           </tr>
         </thead>
         <tbody>
-          {warehouses.map((w: any) => (
+          {warehouses.map((w: { id: number, code: string, name: string, is_active: boolean, outlet?: { name: string } }) => (
             <tr key={w.id} className="border-b">
               <td className="p-4">{w.code}</td>
               <td className="p-4">{w.name}</td>
